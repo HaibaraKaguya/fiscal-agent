@@ -1,6 +1,6 @@
-# Knowledge Lantern
+# FiscalAgent ｜ 企业级财政 Agent 管理系统
 
-Knowledge Lantern（知识灯塔）是一个面向企业内部知识场景的本地化问答原型，当前聚焦于财务与部门资料的检索、问答和治理。
+FiscalAgent 是面向企业财务部门的本地化管理系统原型，用于管理资料访问权限、路由问答请求、检索财务制度并追溯回答依据。
 
 项目的核心约束是：
 
@@ -41,7 +41,7 @@ FastAPI + 静态前端 (:8000)
 项目要求 Python 3.12 或更高版本。首次使用可以执行：
 
 ```bash
-cd /path/to/knowledge-lantern
+cd /path/to/fiscal-agent
 python3 -m venv .venv
 .venv/bin/pip install -e .
 .venv/bin/pip install pytest pytest-asyncio
@@ -219,7 +219,7 @@ PYTHONPATH=src .venv/bin/python scripts/build_knowledge_indices.py \
 | `study_ocr/results/` | OCR 主记录和审计 sidecar |
 | `vector/` | 可再生的向量索引和构建报告 |
 
-服务日志默认为 `data/knowledge-lantern.log`；模型服务的日志由具体 provider 自行管理。
+服务日志默认为 `data/fiscal-agent.log`；模型服务的日志由具体 provider 自行管理。
 
 ## API 概览
 

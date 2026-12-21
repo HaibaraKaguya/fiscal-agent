@@ -666,7 +666,7 @@ def write_eval_questions(path: str | Path) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Knowledge Lantern 测试期种子知识库构建（合成/整理语料，非真实公司数据）")
+        description="FiscalAgent 测试期种子知识库构建（合成/整理语料，非真实公司数据）")
     parser.add_argument("--db", default=str(_PROJECT_ROOT / "data" / "knowledge.db"))
     parser.add_argument("--force", action="store_true",
                         help="先删除目标库文件再重建（破坏性：会丢失库内非种子条目，"

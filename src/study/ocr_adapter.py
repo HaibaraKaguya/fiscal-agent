@@ -54,7 +54,7 @@ from .ocr_store import (
     new_record_id,
 )
 
-logger = logging.getLogger("shuchiin.study.ocr")
+logger = logging.getLogger("fiscal_agent.study.ocr")
 
 MODES = ("auto", "mock", "real")
 DEFAULT_ROOT = Path.home() / "LearningOCR" / "ocr-vlm-pipeline"

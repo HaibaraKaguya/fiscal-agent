@@ -46,7 +46,7 @@ from .retrieval_trace import TRACE_ORDER
 from .rewrite import QueryRewriter
 from .router import ROUTE_DIRECT, ROUTE_INTERNAL_RETRIEVAL
 
-logger = logging.getLogger("knowledge_lantern.qa")
+logger = logging.getLogger("fiscal_agent.qa")
 
 _ROUTE = ROUTE_INTERNAL_RETRIEVAL
 
@@ -553,7 +553,7 @@ class PaperQAService:
         reranker = components.get("reranker", {})
         result = {
             "status": "ok",
-            "service": "Knowledge Lantern 部门知识问答中心",
+            "service": "FiscalAgent 部门知识问答中心",
             "paper_qa": paper_qa,
             "knowledge_db": knowledge_db,
             "checkpoints_db": checkpoints_db,

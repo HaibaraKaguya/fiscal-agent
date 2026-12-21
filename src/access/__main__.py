@@ -16,7 +16,7 @@ from pathlib import Path
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Knowledge Lantern IAM 开发初始化")
+    parser = argparse.ArgumentParser(description="FiscalAgent IAM 开发初始化")
     parser.add_argument(
         "--init-dev", action="store_true",
         help="用演示身份初始化（播种）IAM 库；不传则仅打印说明",

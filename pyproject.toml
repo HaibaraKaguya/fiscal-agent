@@ -1,7 +1,7 @@
 [project]
-name = "knowledge-lantern"
+name = "fiscal-agent"
 version = "3.0.0"
-description = "Knowledge Lantern - an auditable internal knowledge workspace (FastAPI + SQLite + OpenAI-compatible model provider)"
+description = "FiscalAgent - enterprise finance agent management system (FastAPI + SQLite + OpenAI-compatible model provider)"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",

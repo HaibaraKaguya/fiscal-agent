@@ -22,7 +22,7 @@ from typing import Any
 
 from .llm import AiunavilableError, PaperAnswerGenerator, extract_text
 
-logger = logging.getLogger("knowledge_lantern.router")
+logger = logging.getLogger("fiscal_agent.router")
 
 ROUTE_INTERNAL_RETRIEVAL = "INTERNAL_RETRIEVAL"
 ROUTE_DIRECT = "DIRECT"
@@ -32,7 +32,7 @@ _VALID_ROUTES = frozenset({ROUTE_INTERNAL_RETRIEVAL, ROUTE_DIRECT})
 def build_classify_prompt(question: str) -> list[dict]:
     """构造路由器消息：要求模型仅输出严格 JSON 路由，禁止任何解释/代码块。"""
     system = (
-        "你是 Knowledge Lantern 部门知识问答中心的自动路由分类器，只判断一个问题应该走哪条路径。\n"
+        "你是 FiscalAgent 部门知识问答中心的自动路由分类器，只判断一个问题应该走哪条路径。\n"
         "可选路径：\n"
         '1. "INTERNAL_RETRIEVAL" —— 问题涉及公司/部门的制度、流程、政策、费用、报销、'
         "预算、财务、人事考勤等内部业务资料，需要（或可能）用内部知识库证据回答。\n"
@@ -113,11 +113,11 @@ class RouteClassifier:
 def build_direct_prompt(question: str) -> list[dict]:
     """构造 DIRECT 作答消息：不携带任何知识库证据。"""
     system = (
-        "你是 Knowledge Lantern 部门知识问答中心的直接作答器。当前问题不依赖内部知识库证据，"
+        "你是 FiscalAgent 部门知识问答中心的直接作答器。当前问题不依赖内部知识库证据，"
         "请直接、清晰、有用地回答。\n"
         "规则:\n"
         "1. 使用与用户问题相同的语言回答。\n"
-        "2. 不得编造 Knowledge Lantern/本部门的具体制度、流程、金额、报表等内部事实；"
+        "2. 不得编造 FiscalAgent/本部门的具体制度、流程、金额、报表等内部事实；"
         "若问题涉及这类内部资料，应说明需以知识库检索结果为准。\n"
         "3. 本次回答没有检索来源，不要声称自己检索过知识库，也不要引用证据编号。"
     )

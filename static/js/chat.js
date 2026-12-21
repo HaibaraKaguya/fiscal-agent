@@ -213,7 +213,7 @@ export function saveSessions() {
 }
 export function loadSessions() {
   try {
-    state.sessions = JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+    state.sessions = JSON.parse(localStorage.getItem(LS_KEY) ?? localStorage.getItem('knowledge-lantern.paperqa.sessions.v1') ?? '[]');
     if (!Array.isArray(state.sessions)) state.sessions = [];
   } catch (e) {
     state.sessions = [];

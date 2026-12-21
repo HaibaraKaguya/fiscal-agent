@@ -1,4 +1,4 @@
-"""Knowledge Lantern — 财务与部门知识问答 FastAPI 服务.
+"""FiscalAgent — 财务与部门知识问答 FastAPI 服务.
 
 ══════════════════════════════════════════════════════════════════════
 端点总览
@@ -90,13 +90,13 @@ from src.study.ocr_api import create_study_ocr_router
 from src.utils.files import DATA_DIR
 from access.iam import UnknownUserError
 
-logger = logging.getLogger("knowledge_lantern.server")
+logger = logging.getLogger("fiscal_agent.server")
 
 
 # ═══════════════════════════════════════════════════════════════════
-# 日志配置：同时输出控制台与文件（data/knowledge-lantern.log）
+# 日志配置：同时输出控制台与文件（data/fiscal-agent.log）
 # ═══════════════════════════════════════════════════════════════════
-_LOG_PATH = os.path.join(DATA_DIR, "knowledge-lantern.log")
+_LOG_PATH = os.path.join(DATA_DIR, "fiscal-agent.log")
 _LOGGER_INITIALIZED = False
 
 
@@ -134,12 +134,12 @@ async def _lifespan(app: FastAPI):
     _setup_logging()
     from access.seed import initialize_dev_iam
     initialize_dev_iam(Path(DATA_DIR) / "iam.db", force=True)
-    logger.info("Knowledge Lantern service started")
+    logger.info("FiscalAgent service started")
     logger.info("Log file: %s", _LOG_PATH)
     yield
 
 
-app = FastAPI(title="Knowledge Lantern", version="3.0.0", lifespan=_lifespan)
+app = FastAPI(title="FiscalAgent", version="3.0.0", lifespan=_lifespan)
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -254,7 +254,7 @@ def _iam_db_path() -> str:
 @app.get("/api/health")
 async def health():
     """进程健康检查。"""
-    return {"status": "ok", "service": "Knowledge Lantern"}
+    return {"status": "ok", "service": "FiscalAgent"}
 
 
 @app.get("/api/paper-qa/health")

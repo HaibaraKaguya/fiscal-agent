@@ -1,4 +1,4 @@
-"""Knowledge Lantern 访问控制基础包。
+"""FiscalAgent 访问控制基础包。
 
 只依赖标准库 sqlite3，授权判定中不含任何 LLM/Agent。职责：
 - 在调用方提供的独立 IAM 库（如 iam.db）中维护 users / roles / user_roles / user_scopes；

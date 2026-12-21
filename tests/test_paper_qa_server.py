@@ -37,7 +37,7 @@ class FakePaperQAService:
     def health(self, trace_query=None):
         body = {
             "status": "ok",
-            "service": "Shuchiin 部门知识问答中心",
+            "service": "FiscalAgent 部门知识问答中心",
             "paper_qa": {
                 "knowledge_db": {"path": "/tmp/k.db", "mode": "read-only",
                                  "counts": {"documents": 1100, "chunks": 1100}},

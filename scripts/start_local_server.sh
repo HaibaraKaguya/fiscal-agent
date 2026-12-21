@@ -7,6 +7,6 @@ mkdir -p data
 
 nohup env PYTHONPATH=src HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
   .venv/bin/python -m uvicorn src.server:app --host 0.0.0.0 --port 8000 \
-  >> data/knowledge-lantern-restart.log 2>&1 < /dev/null &
+  >> data/fiscal-agent-restart.log 2>&1 < /dev/null &
 
 echo $!
